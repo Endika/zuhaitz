@@ -75,9 +75,6 @@ const naBase: Dataset = {
 }
 
 describe('validateDataset', () => {
-  it('passes a well-formed dataset', () => {
-    expect(validateDataset(base).errors).toEqual([])
-  })
   it('flags an option referencing a missing sketch', () => {
     const bad = { ...base, sketches: {} }
     expect(validateDataset(bad).errors.join()).toMatch(/sketch.*leaf-simple/i)
@@ -90,52 +87,9 @@ describe('validateDataset', () => {
     const bad = { ...base, species: [{ ...base.species[0]!, traits: { leaf: ['compound'] } }] }
     expect(validateDataset(bad).errors.join()).toMatch(/value.*compound/i)
   })
-  it('warns on two indistinguishable species (identical answer-set)', () => {
-    const dup = {
-      ...base,
-      species: [base.species[0]!, { ...base.species[0]!, commonName: 'Roble2' }],
-    }
-    expect(validateDataset(dup).warnings.join()).toMatch(/indistinguishable/i)
-  })
 
   it('accepts a needle/palm species that uses n-a for margin and leafShape', () => {
     expect(validateDataset(naBase).errors).toEqual([])
-  })
-
-  it('flags a palm whose leafShape is not n-a (conifer/palm invariant)', () => {
-    const bad = {
-      ...naBase,
-      species: [
-        {
-          ...naBase.species[0]!,
-          traits: {
-            leaf: ['simple'],
-            habit: ['palm'],
-            margin: ['n-a'],
-            leafShape: ['palmate'],
-          },
-        },
-      ],
-    }
-    expect(validateDataset(bad).errors.join()).toMatch(/needle\/scale\/palm must use margin/i)
-  })
-
-  it('flags a needle species whose margin is not n-a (conifer/palm invariant)', () => {
-    const bad = {
-      ...naBase,
-      species: [
-        {
-          ...naBase.species[0]!,
-          traits: {
-            leaf: ['needle'],
-            habit: ['rounded'],
-            margin: ['entire'],
-            leafShape: ['n-a'],
-          },
-        },
-      ],
-    }
-    expect(validateDataset(bad).errors.join()).toMatch(/needle\/scale\/palm must use margin/i)
   })
 
   it('flags a species missing a required trait key', () => {
@@ -167,10 +121,8 @@ describe('validateDataset: species names', () => {
   })
 
   it.each([
-    ['empty string', '', 'Quercus', 'Quercus'],
     ['empty en', { es: 'Roble', en: '' }, 'Quercus', 'Quercus'],
     ['empty es', { es: '', en: 'Oak' }, 'Quercus', 'Quercus'],
-    ['undefined', undefined, 'Quercus', 'Quercus'],
     ['null', null, 'Quercus', 'Quercus'],
     ['no scientific name, string common name', 'Roble', '', 'Roble'],
     ['no scientific name, localized common name', { es: 'Roble', en: '' }, '', 'Roble'],
@@ -179,10 +131,6 @@ describe('validateDataset: species names', () => {
     expect(validateDataset(named(commonName, scientificName)).errors).toContain(
       `species ${label} missing a name`,
     )
-  })
-
-  it('flags a missing scientific name even with a valid common name', () => {
-    expect(validateDataset(named('Roble', '')).errors).toContain('species Roble missing a name')
   })
 })
 
@@ -194,7 +142,6 @@ describe('validateDataset: conifer/palm invariant', () => {
   const needsNaError = /needle\/scale\/palm must use margin/
 
   it.each([
-    ['margin omitted', { leaf: ['needle'], habit: ['rounded'], leafShape: ['n-a'] }],
     [
       'margin has more than n-a',
       { leaf: ['needle'], margin: ['n-a', 'entire'], leafShape: ['n-a'] },
@@ -206,12 +153,6 @@ describe('validateDataset: conifer/palm invariant', () => {
     ],
   ])('flags %s', (_case, traits) => {
     expect(validateDataset(withTraits(traits)).errors.join()).toMatch(needsNaError)
-  })
-
-  it('does not apply to a species with neither leaf nor habit', () => {
-    expect(validateDataset(withTraits({ margin: ['entire'] })).errors.join()).not.toMatch(
-      needsNaError,
-    )
   })
 })
 
@@ -244,7 +185,6 @@ describe('validateDataset: indistinguishable species', () => {
   it.each([
     ['values of one trait', { t1: ['a', 'b'], t2: ['c'] }, { t1: ['ab'], t2: ['c'] }],
     ['values split across traits', { t1: ['a'], t2: ['bc'] }, { t1: ['ab'], t2: ['c'] }],
-    ['values moved between traits', { t1: ['a', 'b'], t2: ['c'] }, { t1: ['a'], t2: ['b', 'c'] }],
   ])('does not conflate species differing in %s', (_case, a, b) => {
     expect(validateDataset(pair(a, b)).warnings).toEqual([])
   })

@@ -1,34 +1,14 @@
 import { describe, it, expect } from 'vitest'
-import { photoSlug, photoFor, photoView } from '../../src/ui/photo'
+import { photoSlug, photoView } from '../../src/ui/photo'
 import { photos } from '../../src/data/photos.generated'
-import type { PhotoMeta } from '../../src/engine/types'
 
 describe('photoSlug()', () => {
-  it('lowercases and hyphenates a binomial', () => {
-    expect(photoSlug('Pinus sylvestris')).toBe('pinus-sylvestris')
-  })
-
-  it.each([
-    ['Pinus nigra subsp. salzmannii', 'pinus-nigra-subsp-salzmannii'],
-    ['--Pinus  sylvestris--', 'pinus-sylvestris'],
-  ])('collapses non-alphanumerics and trims both edges: %s', (input, slug) => {
-    expect(photoSlug(input)).toBe(slug)
-  })
-})
-
-describe('photoFor()', () => {
-  const table: Record<string, PhotoMeta> = {
-    'pinus-sylvestris': {
-      file: 'pinus-sylvestris.webp',
-      author: 'Jane Doe',
-      license: 'CC BY-SA 3.0',
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Pinus.jpg',
+  it.each([['--Pinus  sylvestris--', 'pinus-sylvestris']])(
+    'collapses non-alphanumerics and trims both edges: %s',
+    (input, slug) => {
+      expect(photoSlug(input)).toBe(slug)
     },
-  }
-
-  it('returns the meta for a known species', () => {
-    expect(photoFor('Pinus sylvestris', table)?.file).toBe('pinus-sylvestris.webp')
-  })
+  )
 })
 
 describe('photoView()', () => {

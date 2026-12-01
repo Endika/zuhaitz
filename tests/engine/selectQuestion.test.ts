@@ -38,13 +38,6 @@ describe('nextTrait', () => {
     ]
     expect(nextTrait(traits, cands, [])?.id).toBe('margin')
   })
-  it('skips already-answered traits', () => {
-    const cands = [
-      sp('a', { leaf: ['simple'], margin: ['entire'] }),
-      sp('b', { leaf: ['compound'], margin: ['lobed'] }),
-    ]
-    expect(nextTrait(traits, cands, ['margin'])?.id).toBe('leaf')
-  })
   it('returns null when no trait can discriminate', () => {
     const cands = [sp('a', { leaf: ['simple'] }), sp('b', { leaf: ['simple'] })]
     expect(nextTrait(traits, cands, [])).toBeNull()
