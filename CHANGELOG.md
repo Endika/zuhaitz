@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.3](https://github.com/Endika/zuhaitz/compare/v0.7.2...v0.7.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump glob override to 14 and cross-spawn to 7.1 ([8947b0e](https://github.com/Endika/zuhaitz/commit/8947b0e507b9d750030ed367feef51a385d7a3aa))
+
 ## [0.7.2](https://github.com/Endika/zuhaitz/compare/v0.7.1...v0.7.2) (2026-11-23)
 
 
