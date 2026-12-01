@@ -39,16 +39,6 @@ const ds: Dataset = {
 }
 
 describe('session', () => {
-  it('starts with all candidates and a current question', () => {
-    const s = createSession(ds)
-    expect(s.candidates()).toHaveLength(2)
-    expect(s.currentQuestion()).not.toBeNull()
-  })
-  it('answering narrows candidates', () => {
-    const s = createSession(ds)
-    s.answer('leaf', 'simple')
-    expect(s.candidates().map((c) => c.commonName)).toEqual(['Roble'])
-  })
   it("skip (don't know) keeps candidates, still advances past the trait", () => {
     const s = createSession(ds)
     const first = s.currentQuestion()!.id

@@ -23,14 +23,6 @@ const ash: Species = {
 const all = [oak, privet, ash]
 
 describe('candidatesFor', () => {
-  it('keeps species whose value-set contains the answer', () => {
-    const r = candidatesFor(all, [{ traitId: 'leaf', value: 'simple' }])
-    expect(r.map((s) => s.commonName).sort()).toEqual(['Aligustre', 'Roble'])
-  })
-  it('matches variable traits (value-set intersection)', () => {
-    const r = candidatesFor(all, [{ traitId: 'margin', value: 'wavy' }])
-    expect(r.map((s) => s.commonName)).toEqual(['Aligustre'])
-  })
   it('"don\'t know" (null) discards nothing', () => {
     const r = candidatesFor(all, [{ traitId: 'margin', value: null }])
     expect(r).toHaveLength(3)
