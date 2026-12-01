@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { photoSlug, photoFor } from '../../src/ui/photo'
+import { photoSlug, photoFor, photoView } from '../../src/ui/photo'
+import { photos } from '../../src/data/photos.generated'
 import type { PhotoMeta } from '../../src/engine/types'
 
 describe('photoSlug()', () => {
@@ -7,8 +8,11 @@ describe('photoSlug()', () => {
     expect(photoSlug('Pinus sylvestris')).toBe('pinus-sylvestris')
   })
 
-  it('collapses non-alphanumerics and trims edges', () => {
-    expect(photoSlug('Pinus nigra subsp. salzmannii')).toBe('pinus-nigra-subsp-salzmannii')
+  it.each([
+    ['Pinus nigra subsp. salzmannii', 'pinus-nigra-subsp-salzmannii'],
+    ['--Pinus  sylvestris--', 'pinus-sylvestris'],
+  ])('collapses non-alphanumerics and trims both edges: %s', (input, slug) => {
+    expect(photoSlug(input)).toBe(slug)
   })
 })
 
@@ -25,8 +29,27 @@ describe('photoFor()', () => {
   it('returns the meta for a known species', () => {
     expect(photoFor('Pinus sylvestris', table)?.file).toBe('pinus-sylvestris.webp')
   })
+})
 
-  it('returns undefined for an unknown species (fallback signal)', () => {
-    expect(photoFor('Quercus ilex', table)).toBeUndefined()
+describe('photoView()', () => {
+  const species = (scientificName: string) => ({
+    commonName: { es: 'Abeto', en: 'Fir' },
+    scientificName,
+    traits: {},
+    distinctiveNotes: '',
+  })
+
+  it('carries the mandatory attribution (author, licence, source link) with the image', () => {
+    const meta = photos['abies-alba']!
+    expect(photoView(species('Abies alba'), '/zuhaitz/', 'en')).toEqual({
+      src: '/zuhaitz/photos/abies-alba.webp',
+      alt: 'Fir',
+      sourceUrl: meta.sourceUrl,
+      credit: `${meta.author} · ${meta.license}`,
+    })
+  })
+
+  it('is null when the species has no bundled photo', () => {
+    expect(photoView(species('Nonexistent tree'), '/', 'es')).toBeNull()
   })
 })

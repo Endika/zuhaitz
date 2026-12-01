@@ -155,3 +155,101 @@ describe('validateDataset', () => {
     expect(validateDataset(bad).errors.join()).toMatch(/missing required trait leafShape/i)
   })
 })
+
+describe('validateDataset: species names', () => {
+  const named = (commonName: unknown, scientificName: string) => ({
+    ...base,
+    species: [{ ...base.species[0]!, commonName, scientificName } as Dataset['species'][number]],
+  })
+
+  it('accepts a localized common name with both languages filled', () => {
+    expect(validateDataset(named({ es: 'Roble', en: 'Oak' }, 'Quercus')).errors).toEqual([])
+  })
+
+  it.each([
+    ['empty string', '', 'Quercus', 'Quercus'],
+    ['empty en', { es: 'Roble', en: '' }, 'Quercus', 'Quercus'],
+    ['empty es', { es: '', en: 'Oak' }, 'Quercus', 'Quercus'],
+    ['undefined', undefined, 'Quercus', 'Quercus'],
+    ['null', null, 'Quercus', 'Quercus'],
+    ['no scientific name, string common name', 'Roble', '', 'Roble'],
+    ['no scientific name, localized common name', { es: 'Roble', en: '' }, '', 'Roble'],
+    ['no name at all', undefined, '', '?'],
+  ])('flags a missing name: %s', (_case, commonName, scientificName, label) => {
+    expect(validateDataset(named(commonName, scientificName)).errors).toContain(
+      `species ${label} missing a name`,
+    )
+  })
+
+  it('flags a missing scientific name even with a valid common name', () => {
+    expect(validateDataset(named('Roble', '')).errors).toContain('species Roble missing a name')
+  })
+})
+
+describe('validateDataset: conifer/palm invariant', () => {
+  const withTraits = (traits: Record<string, string[]>) => ({
+    ...naBase,
+    species: [{ ...naBase.species[0]!, traits }],
+  })
+  const needsNaError = /needle\/scale\/palm must use margin/
+
+  it.each([
+    ['margin omitted', { leaf: ['needle'], habit: ['rounded'], leafShape: ['n-a'] }],
+    [
+      'margin has more than n-a',
+      { leaf: ['needle'], margin: ['n-a', 'entire'], leafShape: ['n-a'] },
+    ],
+    ['scale leaf', { leaf: ['scale'], margin: ['entire'], leafShape: ['n-a'] }],
+    [
+      'palm habit without a leaf trait',
+      { habit: ['palm'], margin: ['entire'], leafShape: ['n-a'] },
+    ],
+  ])('flags %s', (_case, traits) => {
+    expect(validateDataset(withTraits(traits)).errors.join()).toMatch(needsNaError)
+  })
+
+  it('does not apply to a species with neither leaf nor habit', () => {
+    expect(validateDataset(withTraits({ margin: ['entire'] })).errors.join()).not.toMatch(
+      needsNaError,
+    )
+  })
+})
+
+describe('validateDataset: indistinguishable species', () => {
+  const twoTraits: Dataset = {
+    traits: ['t1', 't2'].map((id) => ({
+      id,
+      question: id,
+      options: ['a', 'b', 'c', 'ab', 'bc'].map((o) => ({ id: o, label: o, sketchId: 'na' })),
+    })),
+    sketches: { na: '<svg/>' },
+    species: [],
+  }
+  const pair = (a: Record<string, string[]>, b: Record<string, string[]>): Dataset => ({
+    ...twoTraits,
+    species: [a, b].map((traits, i) => ({
+      commonName: `S${i}`,
+      scientificName: `S${i}`,
+      traits,
+      distinctiveNotes: '',
+    })),
+  })
+
+  it('ignores the order of values within a trait and leaves the dataset untouched', () => {
+    const ds = pair({ t1: ['b', 'a'], t2: ['c'] }, { t1: ['a', 'b'], t2: ['c'] })
+    expect(validateDataset(ds).warnings).toEqual(['indistinguishable species: S0 and S1'])
+    expect(ds.species[0]!.traits.t1).toEqual(['b', 'a'])
+  })
+
+  it.each([
+    ['values of one trait', { t1: ['a', 'b'], t2: ['c'] }, { t1: ['ab'], t2: ['c'] }],
+    ['values split across traits', { t1: ['a'], t2: ['bc'] }, { t1: ['ab'], t2: ['c'] }],
+    ['values moved between traits', { t1: ['a', 'b'], t2: ['c'] }, { t1: ['a'], t2: ['b', 'c'] }],
+  ])('does not conflate species differing in %s', (_case, a, b) => {
+    expect(validateDataset(pair(a, b)).warnings).toEqual([])
+  })
+
+  it('treats an absent trait like an empty one', () => {
+    expect(validateDataset(pair({ t1: ['a'] }, { t1: ['a'], t2: [] })).warnings).toHaveLength(1)
+  })
+})

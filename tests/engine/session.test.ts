@@ -69,3 +69,49 @@ describe('session', () => {
     expect(s.candidates()).toHaveLength(2)
   })
 })
+
+describe('session convergence and answers', () => {
+  const dsOf = (n: number, distinct: boolean): Dataset => ({
+    traits: [
+      {
+        id: 'k',
+        question: 'K?',
+        options: Array.from({ length: n }, (_, i) => ({
+          id: `o${i}`,
+          label: '',
+          sketchId: 'x',
+        })),
+      },
+    ],
+    sketches: { x: '<svg/>' },
+    species: Array.from({ length: n }, (_, i) => ({
+      commonName: `s${i}`,
+      scientificName: `s${i}`,
+      traits: { k: [distinct ? `o${i}` : 'o0'] },
+      distinctiveNotes: '',
+    })),
+  })
+
+  it.each([
+    ['5 distinguishable candidates keep asking', 5, true, false],
+    ['3 candidates with a question left are enough', 3, true, true],
+    ['4 candidates with no discriminating question stop', 4, false, true],
+  ])('converged: %s', (_name, n, distinct, expected) => {
+    expect(createSession(dsOf(n, distinct)).converged()).toBe(expected)
+  })
+
+  it('answers() returns a copy of the history', () => {
+    const s = createSession(ds)
+    s.answer('leaf', 'simple')
+    s.answers().pop()
+    expect(s.answers()).toEqual([{ traitId: 'leaf', value: 'simple' }])
+  })
+
+  it('skip() with no question left records nothing', () => {
+    const s = createSession(ds)
+    s.answer('leaf', 'simple')
+    s.answer('margin', 'lobed')
+    s.skip()
+    expect(s.answers()).toHaveLength(2)
+  })
+})

@@ -20,6 +20,7 @@ export type UiKey =
   | 'lang.en'
   | 'lang.label'
 
+// Stryker disable StringLiteral: UI copy is data, not logic
 export const STRINGS: Record<Locale, Record<UiKey, string>> = {
   es: {
     'home.intro':
@@ -54,6 +55,7 @@ export const STRINGS: Record<Locale, Record<UiKey, string>> = {
     'lang.label': 'Language',
   },
 }
+// Stryker restore StringLiteral
 
 function detectLocale(): Locale {
   const nav = typeof navigator !== 'undefined' ? navigator.language : undefined

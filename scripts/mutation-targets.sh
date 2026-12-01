@@ -17,5 +17,5 @@ git diff --name-only --diff-filter=AMRD "$base"...HEAD -- src tests |
     esac
   done |
   grep -E '^src/.*\.ts$' |
-  grep -vE '\.d\.ts$|^src/main\.ts$|^src/engine/types\.ts$|^src/ui/(dom|home|identify|result|sketch)\.ts$|^src/data/(species/|traits\.ts$|sketches\.ts$|photos\.generated\.ts$)' |
+  grep -vE '\.d\.ts$|^src/main\.ts$|^src/engine/types\.ts$|^src/ui/(dom|home|identify|photoFigure|result|sketch)\.ts$|^src/data/(species/|traits\.ts$|sketches\.ts$|photos\.generated\.ts$)' |
   sort -u | paste -sd, -

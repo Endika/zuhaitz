@@ -5,6 +5,7 @@ function largestBucket(trait: Trait, candidates: Species[]): number {
   let max = 0
   for (const opt of trait.options) {
     const n = candidates.filter((s) => s.traits[trait.id]?.includes(opt.id)).length
+    // Stryker disable next-line EqualityOperator: n === max reassigns the same value
     if (n > max) max = n
   }
   const unknown = candidates.filter((s) => !s.traits[trait.id]).length
