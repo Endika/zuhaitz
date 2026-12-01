@@ -2,7 +2,7 @@ import type { createSession } from '../engine/session'
 import type { Dataset, Species } from '../engine/types'
 import { el } from './dom'
 import { renderSketch } from './sketch'
-import { renderPhoto } from './photo'
+import { renderPhoto } from './photoFigure'
 import { loc, possibleMatches, t } from '../i18n'
 
 type Session = ReturnType<typeof createSession>

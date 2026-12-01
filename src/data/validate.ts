@@ -54,9 +54,10 @@ export function validateDataset(ds: Dataset): ValidationResult {
     // Conifer/palm invariant: leaf needle/scale or habit palm ⇒ margin and
     // leafShape must be exactly ['n-a'], else the species is wrongly eliminated
     // when a user honestly answers "no aplica".
-    const leaf = s.traits.leaf ?? []
-    const habit = s.traits.habit ?? []
-    const needsNa = leaf.includes('needle') || leaf.includes('scale') || habit.includes('palm')
+    const needsNa =
+      s.traits.leaf?.includes('needle') ||
+      s.traits.leaf?.includes('scale') ||
+      s.traits.habit?.includes('palm')
     if (needsNa && !(isNa(s.traits.margin) && isNa(s.traits.leafShape)))
       errors.push(
         `species ${s.scientificName}: needle/scale/palm must use margin ['n-a'] and leafShape ['n-a']`,

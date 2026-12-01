@@ -43,3 +43,10 @@ describe('candidatesFor', () => {
     expect(r.map((s) => s.commonName)).toEqual(['Roble'])
   })
 })
+
+describe('candidatesFor with an unanswered-by-species trait', () => {
+  it('discards a species that does not define the answered trait', () => {
+    const bare: Species = { ...oak, traits: {} }
+    expect(candidatesFor([bare], [{ traitId: 'leaf', value: 'simple' }])).toEqual([])
+  })
+})
