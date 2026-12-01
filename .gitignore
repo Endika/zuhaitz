@@ -3,3 +3,7 @@ dist/
 dev-dist/
 *.local
 .DS_Store
+
+# Mutation testing scratch.
+.stryker-tmp/
+reports/
