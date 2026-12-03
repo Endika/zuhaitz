@@ -21,7 +21,7 @@ export type UiKey =
   | 'lang.label'
 
 // Stryker disable StringLiteral: UI copy is data, not logic
-export const STRINGS: Record<Locale, Record<UiKey, string>> = {
+const STRINGS: Record<Locale, Record<UiKey, string>> = {
   es: {
     'home.intro':
       'Identifica árboles comunes de España respondiendo a unas pocas preguntas sobre sus hojas, fruto y corteza.',

@@ -1,13 +1,13 @@
 export type TraitId = string
-export type OptionId = string
+type OptionId = string
 export type SketchId = string
 
 export type Locale = 'es' | 'en'
-export type Localized = { es: string; en: string }
+type Localized = { es: string; en: string }
 /** A user-facing string: either a bare string (Spanish-only legacy) or localized. */
 export type I18nText = string | Localized
 
-export interface TraitOption {
+interface TraitOption {
   id: OptionId
   label: I18nText
   sketchId: SketchId
@@ -24,11 +24,6 @@ export interface Species {
   /** trait id -> set of admissible option ids (variable traits => >1) */
   traits: Record<TraitId, OptionId[]>
   distinctiveNotes: I18nText
-}
-
-export interface Sketch {
-  id: SketchId
-  svg: string
 }
 
 export interface Dataset {
