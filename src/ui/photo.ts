@@ -11,7 +11,7 @@ export function photoSlug(scientificName: string): string {
 }
 
 /** Look up a species' photo metadata; undefined means "no photo, fall back to sketches". */
-export function photoFor(
+function photoFor(
   scientificName: string,
   table: Record<string, PhotoMeta> = photos,
 ): PhotoMeta | undefined {
