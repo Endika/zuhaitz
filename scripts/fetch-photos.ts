@@ -33,7 +33,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 // nested/overlapping tags like `<<a>script>` (incomplete sanitization).
 export const stripTags = (s: string): string => {
   let out = s
-  for (let prev; prev !== out;) {
+  for (let prev; prev !== out; ) {
     prev = out
     out = out.replace(/<[^>]+>/g, '')
   }
