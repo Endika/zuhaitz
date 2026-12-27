@@ -1,6 +1,6 @@
-import type { Dataset, Answer, Species, Trait } from './types'
 import { candidatesFor } from './filter'
 import { nextTrait } from './selectQuestion'
+import type { Answer, Dataset, Species, Trait } from './types'
 
 export function createSession(ds: Dataset) {
   let answers: Answer[] = []

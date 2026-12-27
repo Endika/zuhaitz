@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { createSession } from '../../src/engine/session'
 import type { Dataset } from '../../src/engine/types'
 

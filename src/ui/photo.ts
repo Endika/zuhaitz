@@ -1,5 +1,5 @@
-import type { Locale, PhotoMeta, Species } from '../engine/types'
 import { photos } from '../data/photos.generated'
+import type { Locale, PhotoMeta, Species } from '../engine/types'
 import { loc } from '../i18n'
 
 /** Stable filename-safe key for a species, derived from its scientific name. */

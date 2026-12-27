@@ -1,4 +1,4 @@
-import type { Species, Answer } from './types'
+import type { Answer, Species } from './types'
 
 function matches(species: Species, answer: Answer): boolean {
   if (answer.value === null) return true // "don't know" discards nothing

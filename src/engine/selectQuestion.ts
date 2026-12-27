@@ -1,4 +1,4 @@
-import type { Trait, Species, TraitId } from './types'
+import type { Species, Trait, TraitId } from './types'
 
 function largestBucket(trait: Trait, candidates: Species[]): number {
   // bucket size per option = candidates admitting that option; also count "unknown".

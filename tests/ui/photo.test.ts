@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest'
-import { photoSlug, photoView } from '../../src/ui/photo'
+import { describe, expect, it } from 'vitest'
 import { photos } from '../../src/data/photos.generated'
+import { photoSlug, photoView } from '../../src/ui/photo'
 
 describe('photoSlug()', () => {
   it.each([['--Pinus  sylvestris--', 'pinus-sylvestris']])(
