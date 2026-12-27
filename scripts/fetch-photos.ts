@@ -18,7 +18,7 @@ import { dataset } from '../src/data/dataset'
 import type { PhotoMeta } from '../src/engine/types'
 import { photoSlug } from '../src/ui/photo'
 
-const UA = 'zuhaitz/1.0 (https://github.com/Endika/zuhaitz)'
+const UA = 'zuhaitz/1.0 (https://github.com/Endika/zuhaitz; endika2@gmail.com)'
 const FORCE = process.argv.includes('--force')
 const LIMIT = Number(process.env.PHOTOS_LIMIT) || Infinity
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
