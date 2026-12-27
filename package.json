@@ -10,10 +10,10 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "lint": "eslint . --max-warnings 0",
+    "lint": "biome check --error-on-warnings .",
     "knip": "knip",
-    "format": "prettier --write \"{src,tests,scripts}/**/*.{ts,css,json}\" \"*.{ts,js}\"",
-    "format:check": "prettier --check \"{src,tests,scripts}/**/*.{ts,css,json}\" \"*.{ts,js}\"",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
     "type:check": "tsc --noEmit",
     "validate": "tsx scripts/validate-dataset.ts",
     "photos": "tsx scripts/fetch-photos.ts",
@@ -23,25 +23,21 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
+    "@biomejs/biome": "2.6.12",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@types/node": "^26.6.12",
-    "@typescript-eslint/eslint-plugin": "^8.76.0",
-    "@typescript-eslint/parser": "^8.61.0",
     "@vitest/coverage-v8": "^5.1.2",
-    "eslint": "^10.17.0",
     "husky": "^9.1.7",
     "knip": "^6.57.0",
-    "prettier": "^3.10.3",
     "sharp": "^0.35.6",
     "tsx": "^4.23.16",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   },
   "overrides": {
-    "minimatch": "^11.0.1",
     "workbox-build": {
       "glob": "^14.0.6"
     }
