@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { getLocale, setLocale, loc, t, remaining, possibleMatches } from '../../src/i18n'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { getLocale, loc, possibleMatches, remaining, setLocale, t } from '../../src/i18n'
 
 let store: Map<string, string>
 

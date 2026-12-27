@@ -1,13 +1,13 @@
 import './styles/app.css'
 import { registerSW } from 'virtual:pwa-register'
-import type { Locale } from './engine/types'
 import { dataset } from './data/dataset'
 import { createSession } from './engine/session'
-import { mount, el } from './ui/dom'
+import type { Locale } from './engine/types'
+import { getLocale, setLocale, t } from './i18n'
+import { el, mount } from './ui/dom'
 import { renderHome } from './ui/home'
 import { renderIdentify } from './ui/identify'
 import { renderResult } from './ui/result'
-import { getLocale, setLocale, t } from './i18n'
 
 const app = document.querySelector<HTMLDivElement>('#app')
 

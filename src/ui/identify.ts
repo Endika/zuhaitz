@@ -1,8 +1,8 @@
 import type { createSession } from '../engine/session'
 import type { Dataset } from '../engine/types'
+import { loc, remaining, t } from '../i18n'
 import { el } from './dom'
 import { renderSketch } from './sketch'
-import { loc, remaining, t } from '../i18n'
 
 type Session = ReturnType<typeof createSession>
 

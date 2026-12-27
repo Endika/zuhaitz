@@ -1,9 +1,9 @@
 import type { createSession } from '../engine/session'
 import type { Dataset, Species } from '../engine/types'
-import { el } from './dom'
-import { renderSketch } from './sketch'
-import { renderPhoto } from './photoFigure'
 import { loc, possibleMatches, t } from '../i18n'
+import { el } from './dom'
+import { renderPhoto } from './photoFigure'
+import { renderSketch } from './sketch'
 
 type Session = ReturnType<typeof createSession>
 

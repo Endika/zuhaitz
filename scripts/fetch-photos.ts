@@ -8,14 +8,15 @@
  *      npm run photos -- --force (re-download even if a webp already exists)
  * Network + Wikimedia APIs required; not run in CI.
  */
-import { mkdir, writeFile, readdir } from 'node:fs/promises'
+
 import { existsSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { mkdir, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { dataset } from '../src/data/dataset'
-import { photoSlug } from '../src/ui/photo'
 import type { PhotoMeta } from '../src/engine/types'
+import { photoSlug } from '../src/ui/photo'
 
 const UA = 'zuhaitz/1.0 (https://github.com/Endika/zuhaitz; endika2@gmail.com)'
 const FORCE = process.argv.includes('--force')

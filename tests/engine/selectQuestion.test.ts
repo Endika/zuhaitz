@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { nextTrait } from '../../src/engine/selectQuestion'
 import type { Species, Trait } from '../../src/engine/types'
 

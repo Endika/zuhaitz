@@ -1,5 +1,5 @@
-import { el } from './dom'
 import { t } from '../i18n'
+import { el } from './dom'
 
 // Home view: app icon, title, one-line intro, the disclaimer, a "Empezar" button,
 // and a version footer (matches the other sibling apps).
