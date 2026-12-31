@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.4](https://github.com/Endika/zuhaitz/compare/v0.7.3...v0.7.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump dev dependencies to clear security advisories ([576b127](https://github.com/Endika/zuhaitz/commit/576b127582cd5b213a93bec99e89ccfb240726fe))
+
 ## [0.7.3](https://github.com/Endika/zuhaitz/compare/v0.7.2...v0.7.3) (2026-12-01)
 
 
